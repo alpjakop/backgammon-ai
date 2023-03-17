@@ -190,4 +190,27 @@ public class Board {
 		}
 	}
 
+	public int[] getPoints() {
+		// loop of 9 case white + 9 case black
+		// ex: for 1st case on our board at init, we have two white so 2nd case of points is set to 1
+		int[] points = new int[432];
+		for (int i=0; i<24; i++) {
+			if (getStoneCount(i) != 0) {
+				if (stoneColors[i] == Color.WHITE){
+					points[i*9*2 + (getStoneCount(i) - 1)] = 1;
+				}
+				else {
+					points[i*9*2+9 + (getStoneCount(i) - 1)] = 1;
+				}
+			}
+		}
+		return points;
+	}
+
+	public int[] getBar() {
+		int[] bar = new int[12];
+		bar[getBarCount(Color.WHITE) - 1] = 1;
+		bar[6 + getBarCount(Color.BLACK) - 1] = 1;
+		return bar;
+	}
 }

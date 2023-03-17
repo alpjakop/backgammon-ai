@@ -91,4 +91,13 @@ public class Game {
 		if(board.getHome(Stone.Color.WHITE) == 15) return Stone.Color.WHITE;
 		return Stone.Color.BLACK;
 	}
+
+	public int getTurn() {
+		if (getPlayer() == Stone.Color.WHITE) {
+			return 0;
+		}
+		else {
+			return 1;
+		}
+	}
 }
