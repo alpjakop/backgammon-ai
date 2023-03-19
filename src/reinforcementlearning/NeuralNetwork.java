@@ -14,11 +14,11 @@ public class NeuralNetwork {
         int turn = game.getTurn(); // white turn = 0, black turn = 1
 
         // Check that the points array and the bar array is the expected length
-        if (points.length != 24) {
+        if (points.length != 432) {
             throw new IllegalArgumentException("Invalid points array length: " + points.length);
         }
 
-        if (bar.length != 2) {
+        if (bar.length != 12) {
             throw new IllegalArgumentException("Invalid bar array length: " + bar.length);
         }
 

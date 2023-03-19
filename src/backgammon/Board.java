@@ -209,8 +209,12 @@ public class Board {
 
 	public int[] getBar() {
 		int[] bar = new int[12];
-		bar[getBarCount(Color.WHITE) - 1] = 1;
-		bar[6 + getBarCount(Color.BLACK) - 1] = 1;
+		if (getBarCount(Color.WHITE) != 0) {
+			bar[getBarCount(Color.WHITE) - 1] = 1;
+		}
+		if (getBarCount(Color.BLACK) != 0) {
+			bar[6 + getBarCount(Color.BLACK) - 1] = 1;
+		}
 		return bar;
 	}
 }

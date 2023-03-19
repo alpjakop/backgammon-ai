@@ -27,7 +27,7 @@ public class Main {
                         String[] parts = input.split(" ");
                         int from = Integer.parseInt(parts[0]);
                         int to = Integer.parseInt(parts[1]);
-                        game.move(from, to);
+                        game.move(from-1, to); // -1 to match the visual representation with array index
                     } catch (NumberFormatException e) {
                         System.out.println("Invalid input");
                     } catch (WrongMoveException e) {
