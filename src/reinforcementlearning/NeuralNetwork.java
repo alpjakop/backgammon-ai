@@ -2,8 +2,46 @@ package reinforcementlearning;
 
 import backgammon.Board;
 import backgammon.Game;
+import org.deeplearning4j.nn.conf.NeuralNetConfiguration;
+import org.deeplearning4j.nn.conf.layers.DenseLayer;
+import org.deeplearning4j.nn.conf.layers.OutputLayer;
+import org.deeplearning4j.nn.multilayer.MultiLayerNetwork;
+import org.deeplearning4j.nn.weights.WeightInit;
+import org.nd4j.linalg.activations.Activation;
+import org.nd4j.linalg.learning.config.Adam;
+import org.nd4j.linalg.lossfunctions.LossFunctions;
 
 public class NeuralNetwork {
+    private MultiLayerNetwork network;
+
+    public NeuralNetwork() {
+        int numInputs = 445;
+        int numOutputs = 1;
+        int numHiddenNodes = 200;
+        double learningRate = 0.01;
+
+        // Create a neural network configuration with one input layer, one hidden layer, and one output layer
+        NeuralNetConfiguration.ListBuilder builder = new NeuralNetConfiguration.Builder()
+                .seed(123)
+                .updater(new Adam(learningRate))
+                .weightInit(WeightInit.XAVIER)
+                .list()
+                .layer(new DenseLayer.Builder()
+                        .nIn(numInputs)
+                        .nOut(numHiddenNodes)
+                        .activation(Activation.SIGMOID)
+                        .build())
+                .layer(new OutputLayer.Builder()
+                        .nIn(numHiddenNodes)
+                        .nOut(numOutputs)
+                        .activation(Activation.SIGMOID)
+                        .lossFunction(LossFunctions.LossFunction.MSE)
+                        .build());
+
+        network = new MultiLayerNetwork(builder.build());
+        network.init();
+    }
+
     public double[] entryVector(Board board, Game game) {
         // Create a new array of length 445 to store the feature vector
         double[] featureVector = new double[445]; // 9*2*24 + 6*2 + 1 (turn (0 for white and 1 for black)) = 445
