@@ -1,7 +1,5 @@
 package backgammon;
 
-import reinforcementlearning.NeuralNetwork;
-
 import java.util.Scanner;
 
 public class Main {
