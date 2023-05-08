@@ -254,7 +254,7 @@ public class Board {
 			this.position = position;
 		}
 	}
-/*
+
 	public ArrayList<Move[]> possibleMoves(Stone.Color player, int diceOne, int diceTwo) {
 		HashSet<Move[]> moves = new HashSet<>();
 		ArrayList<Integer> dicesRemaining;
@@ -267,17 +267,17 @@ public class Board {
 
 		for () {	// can't find what to write inside but the idea is to add all the possibilities until no new move combination is left
 			Move[] move = new Move[dicesRemaining.size()];
-			/*
-			if (getBarCount(player) = 0)						only move
-			if (getBarCount(player) = 1)						put + move
-			if (getBarCount(player) = 2 && diceOne == diceTwo)	put + move
-			if (getBarCount(player) = 2 && diceOne != diceTwo)	put
-			if (getBarCount(player) = 3 && diceOne == diceTwo)	put + move
-			if (getBarCount(player) = 3 && diceOne != diceTwo)	put
-			if (getBarCount(player) > 3)						only put
+		/*
+		if (getBarCount(player) = 0)						only move
+		if (getBarCount(player) = 1)						put + move
+		if (getBarCount(player) = 2 && diceOne == diceTwo)	put + move
+		if (getBarCount(player) = 2 && diceOne != diceTwo)	put
+		if (getBarCount(player) = 3 && diceOne == diceTwo)	put + move
+		if (getBarCount(player) = 3 && diceOne != diceTwo)	put
+		if (getBarCount(player) > 3)						only put
 
-				and then the while written down inside each of these if
-			*//*
+			and then the while written down inside each of these if
+		*/
 			while (!dicesRemaining.isEmpty()) {
 				if (getBarCount(player) > 0) {
 					for (int i : dicesRemaining) {
@@ -300,45 +300,40 @@ public class Board {
 					}
 				}
 			}
+			// to swap the order of the elements (we must have put moves as the first elements)
+			int start = 0;
+			int end = move.length - 1;
+
+			while (start < end) {
+				// Swap elements
+				Move temp = move[start];
+				move[start] = move[end];
+				move[end] = temp;
+
+				// Move to the next pair of elements
+				start++;
+				end--;
+			}
 			moves.add(move);
 		}
 		return new ArrayList<>(moves);
-	}*/
+	}
 
-	public ArrayList<Board> possibleBoards(Stone.Color player, int diceOne, int diceTwo) throws WrongMoveException {
-		HashSet<Board> boards = new HashSet<>();
-		ArrayList<Integer> moves;
+	public ArrayList<Board> possibleBoards(Stone.Color player, ArrayList<Move[]> moves) throws WrongMoveException {
+		ArrayList<Board> boards = new ArrayList<>();
 
-		if (diceOne == diceTwo) {
-			moves = new ArrayList<>(Arrays.asList(diceOne, diceOne, diceOne, diceOne));
-		} else{
-			moves = new ArrayList<>(Arrays.asList(diceOne, diceTwo));
-		}
-
-		Board newBoard = this;
-		while (!moves.isEmpty()) {
-			if (getBarCount(player) > 0) {
-				for (int i : moves) {
-					if (canPut(player, i)) {
-						newBoard.put(player, i);
-						moves.remove(i);
-					}
+		for (Move[] move : moves) {
+			Board b = this;
+			for (Move m : move) {
+				if (m.type.equals("put")) {
+					b.put(player, m.position);
+				}
+				if (m.type.equals("move")) {
+					b.move(m.from, m.to);
 				}
 			}
-			else {
-				for (int j=0; j<24; j++) {
-					if (getStoneColor(j) == player) {
-						for (int k : moves) {
-							if (canMove(j, k)) {
-								newBoard.move(j, k);
-								moves.remove(k);
-							}
-						}
-					}
-				}
-			}
+			boards.add(b);
 		}
-		boards.add(newBoard);
-		return new ArrayList<>(boards);
+		return boards;
 	}
 }
