@@ -8,6 +8,8 @@ import org.deeplearning4j.nn.conf.layers.OutputLayer;
 import org.deeplearning4j.nn.multilayer.MultiLayerNetwork;
 import org.deeplearning4j.nn.weights.WeightInit;
 import org.nd4j.linalg.activations.Activation;
+import org.nd4j.linalg.api.ndarray.INDArray;
+import org.nd4j.linalg.factory.Nd4j;
 import org.nd4j.linalg.learning.config.Adam;
 import org.nd4j.linalg.lossfunctions.LossFunctions;
 
@@ -76,4 +78,13 @@ public class NeuralNetwork {
         // Return the final feature vector
         return featureVector;
     }
+
+
+    public double predict(double[] featureVector) {
+        INDArray input = Nd4j.create(featureVector);
+        INDArray output = network.output(input);
+        return output.getDouble(0);
+    }
+
+
 }

@@ -254,7 +254,7 @@ public class Board {
 			this.position = position;
 		}
 	}
-
+/*
 	public ArrayList<Move[]> possibleMoves(Stone.Color player, int diceOne, int diceTwo) {
 		HashSet<Move[]> moves = new HashSet<>();
 		ArrayList<Integer> dicesRemaining;
@@ -277,7 +277,7 @@ public class Board {
 			if (getBarCount(player) > 3)						only put
 
 				and then the while written down inside each of these if
-			*/
+			*//*
 			while (!dicesRemaining.isEmpty()) {
 				if (getBarCount(player) > 0) {
 					for (int i : dicesRemaining) {
@@ -303,7 +303,7 @@ public class Board {
 			moves.add(move);
 		}
 		return new ArrayList<>(moves);
-	}
+	}*/
 
 	public ArrayList<Board> possibleBoards(Stone.Color player, int diceOne, int diceTwo) throws WrongMoveException {
 		HashSet<Board> boards = new HashSet<>();
