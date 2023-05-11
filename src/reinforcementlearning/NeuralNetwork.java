@@ -9,9 +9,18 @@ import org.deeplearning4j.nn.multilayer.MultiLayerNetwork;
 import org.deeplearning4j.nn.weights.WeightInit;
 import org.nd4j.linalg.activations.Activation;
 import org.nd4j.linalg.api.ndarray.INDArray;
+import org.nd4j.linalg.dataset.adapter.SingletonMultiDataSetIterator;
 import org.nd4j.linalg.factory.Nd4j;
 import org.nd4j.linalg.learning.config.Adam;
 import org.nd4j.linalg.lossfunctions.LossFunctions;
+import org.nd4j.linalg.dataset.api.iterator.MultiDataSetIterator;
+import org.nd4j.linalg.dataset.MultiDataSet;
+
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class NeuralNetwork {
     private MultiLayerNetwork network;
@@ -68,8 +77,8 @@ public class NeuralNetwork {
         }
 
         // Loop through each stone on the bar
-        for (int i=432; i<444; i++) {
-            featureVector[i] = bar[i-432];
+        for (int i = 432; i < 444; i++) {
+            featureVector[i] = bar[i - 432];
         }
 
         // Add the turn to the feature vector
@@ -79,11 +88,37 @@ public class NeuralNetwork {
         return featureVector;
     }
 
+    public void trainData(HashMap<INDArray, INDArray> trainingData) {
+        // On peut customiser le nb d'epochs
+        int numEpochs = 10;
+        List<INDArray> inputList = new ArrayList<>();
+        List<INDArray> outputList = new ArrayList<>();
 
-    public double predict(double[] featureVector) {
-        INDArray input = Nd4j.create(featureVector);
+        //On extrait les donnees de notre hashmap pour les mettre dans la bonne forme
+        for (Map.Entry<INDArray, INDArray> entry : trainingData.entrySet()) {
+            INDArray input = entry.getKey();
+            INDArray output = entry.getValue();
+            inputList.add(input);
+            outputList.add(output);
+        }
+
+        INDArray inputs = Nd4j.vstack(inputList);
+        INDArray outputs = Nd4j.vstack(outputList);
+
+        for (int epoch = 0; epoch < numEpochs; epoch++) {
+            network.fit(inputs, outputs);
+        }
+    }
+
+
+    public double predictDouble(double[] featureVector) {
+        INDArray input = Nd4j.create(featureVector).reshape(1, featureVector.length);
         INDArray output = network.output(input);
         return output.getDouble(0);
+    }
+
+    public INDArray getOutput(INDArray input) {
+        return network.output(input);
     }
 
 
